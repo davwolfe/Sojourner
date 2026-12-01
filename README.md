@@ -12,6 +12,8 @@ Built by a team of four at **WHACK 2026** (WellesleyHacks), 21 to 22 November 20
 - 🥇 **Better Worlds: Dreaming of a better future**
 - 🥇 **[MLH] Best Use of Tiger Data**
 
+Project page and awards: [devpost.com/software/sojourner](https://devpost.com/software/sojourner)
+
 **The problem.** Powered wheelchair controls are fitted to one person and recalibrated by hand, which is slow, and needs repeating as a person's range of motion changes. Sojourner instead measures which facial movements *this* person can make reliably, using an ordinary webcam, and builds the controls around them.
 
 ### Team
