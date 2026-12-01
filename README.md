@@ -42,9 +42,9 @@ The contracts, safety rules, perception, control, 3D scene, ML pipeline, backend
 - **Original hackathon work:** everything up to and including commit [`ade1ba8`](https://github.com/TaswarMahbub/Sojourner/commit/ade1ba8) (22 November 2026), the last commit on the team repository's `main`.
 - **Independent development:** commits after `ade1ba8` on this fork. None yet.
 
-Sojourner is a WHACK 2026 research prototype from a four-person team. It asks whether a person who cannot rely on a joystick, sip-and-puff switch or hand control can steer a mobility platform with small, deliberate facial movements, such as opening the mouth or turning the head, measured by an ordinary laptop camera and calibrated to that person's own range of motion.
+Sojourner is a WHACK 2026 research prototype from a four person team. It asks whether a person who cannot rely on a joystick, sip-and-puff switch or hand control can steer a mobility platform with small, deliberate facial movements, such as opening the mouth or turning the head, measured by an ordinary laptop camera and calibrated to that person's own range of motion.
 
-The repository contains a working end-to-end **software** system:
+The repository contains a working end to end **software** system:
 
 - A **perception** stage runs Google's MediaPipe Face Landmarker on a webcam and publishes a versioned feature stream: 52 blendshape scores and head pose.
 - A **personal calibration** step measures which movements this person can produce reliably, and how far each one moves above resting noise.
