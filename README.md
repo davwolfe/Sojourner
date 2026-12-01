@@ -2,6 +2,46 @@
 
 **Facial-movement control for an assistive mobility platform, built and tested in software first.**
 
+> [!NOTE]
+> **Portfolio fork maintained by Davina Wolfe.** The original team repository is [TaswarMahbub/Sojourner](https://github.com/TaswarMahbub/Sojourner). This fork keeps its full commit history and every contributor's attribution.
+
+### 🏆 2× First Place Category Winner, WHACK 2026
+
+Built by a team of four at **WHACK 2026** (WellesleyHacks), 21 to 22 November 2026. Sojourner took **first place in two competitive award categories**, chosen as the sole winner of each from the projects submitted to it:
+
+- 🥇 **Better Worlds: Dreaming of a better future**
+- 🥇 **[MLH] Best Use of Tiger Data**
+
+**The problem.** Powered wheelchair controls are fitted to one person and recalibrated by hand, which is slow, and needs repeating as a person's range of motion changes. Sojourner instead measures which facial movements *this* person can make reliably, using an ordinary webcam, and builds the controls around them.
+
+### Team
+
+| Member | Area |
+| --- | --- |
+| Taswar Mahbub | Schema 4 contracts, motor safety design and reference receiver, ML pipeline, live demo bridge |
+| Mridhul Sharma | Perception, calibration, shared control, 3D simulator scene |
+| Bailey Xu | Backend, TigerData (TimescaleDB) schema, Vultr deployment |
+| Davina Wolfe | Frontend (`frontend/`) |
+
+### My contributions (Davina Wolfe, frontend)
+
+13 pull requests ([#5](https://github.com/TaswarMahbub/Sojourner/pull/5), [#7](https://github.com/TaswarMahbub/Sojourner/pull/7), [#8](https://github.com/TaswarMahbub/Sojourner/pull/8), [#10](https://github.com/TaswarMahbub/Sojourner/pull/10), [#11](https://github.com/TaswarMahbub/Sojourner/pull/11), [#16](https://github.com/TaswarMahbub/Sojourner/pull/16), [#17](https://github.com/TaswarMahbub/Sojourner/pull/17), [#24](https://github.com/TaswarMahbub/Sojourner/pull/24), [#25](https://github.com/TaswarMahbub/Sojourner/pull/25), [#26](https://github.com/TaswarMahbub/Sojourner/pull/26), [#29](https://github.com/TaswarMahbub/Sojourner/pull/29), [#35](https://github.com/TaswarMahbub/Sojourner/pull/35), [#38](https://github.com/TaswarMahbub/Sojourner/pull/38)), each reviewed informally and merged by teammates.
+
+- **Operator dashboard (React).** Tracking status, head pose, gesture and live camera panels. Every incoming message is checked against the Schema 4 contract before it is shown, and a message that fails is displayed as rejected, never as data.
+- **Personalized control envelope.** A chart of one person's calibration: each movement's reach divided by its resting jitter, with the activation threshold on the same scale. It updates live from the calibration stream and respects reduced motion.
+- **Live WebSocket sources** for the perception feature stream and the calibration stream, with reconnects and 250 ms staleness tracking.
+- **Contract validation in JavaScript** for camera, gesture and calibration profile messages, plus a strict JSON decoder, all kept in step with the Python reference validators.
+- **Motor receiver parity.** I ported the team's Python reference receiver for motor commands to JavaScript and showed the two behave identically across **150 seeded scenarios (15,860 steps)**, including forged, replayed and stale commands ([`motorReceiver.parity.test.js`](frontend/src/sim/motorReceiver.parity.test.js)).
+- **Accessibility.** Contrast fixes, drive controls that work with a screen reader, status announcements that wait until tracking settles, and support for reduced motion.
+- **3D simulator overlays** (session metrics, confidence ring, intent cone) on Mridhul's 3D scene, and the dashboard's visual theme.
+
+The contracts, safety rules, perception, control, 3D scene, ML pipeline, backend and live demo are teammates' work, credited in the table above.
+
+### Original work and independent development
+
+- **Original hackathon work:** everything up to and including commit [`ade1ba8`](https://github.com/TaswarMahbub/Sojourner/commit/ade1ba8) (22 November 2026), the last commit on the team repository's `main`.
+- **Independent development:** commits after `ade1ba8` on this fork. None yet.
+
 Sojourner is a WHACK 2026 research prototype from a four-person team. It asks whether a person who cannot rely on a joystick, sip-and-puff switch or hand control can steer a mobility platform with small, deliberate facial movements, such as opening the mouth or turning the head, measured by an ordinary laptop camera and calibrated to that person's own range of motion.
 
 The repository contains a working end-to-end **software** system:
